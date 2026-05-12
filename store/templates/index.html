@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PC STORE</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="left-navbar">
+
+        <div class="menu-icon">
+            ☰
+        </div>
+
+        <div class="logo">
+            PC STORE
+        </div>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            placeholder="¿Qué estás buscando?"
+        >
+
+    </div>
+
+    <div class="right-navbar">
+
+        <a href="/login/">
+            Mi Cuenta
+        </a>
+
+    </div>
+
+</header>
+
+<section class="title-section">
+
+    <h1>Tienda</h1>
+
+    <p>
+        Tienda / Tecnología / PC y Celulares
+    </p>
+
+</section>
+
+<div class="main-container">
+
+    <aside class="filters">
+
+        <h2>Filtrar por</h2>
+
+        <div class="filter-item">
+            Marca
+        </div>
+
+        <div class="filter-item">
+            Precio
+        </div>
+
+        <div class="filter-item">
+            Procesadores
+        </div>
+
+        <div class="filter-item">
+            Tarjetas Gráficas
+        </div>
+
+        <div class="filter-item">
+            Celulares
+        </div>
+
+    </aside>
+
+    <section class="products-container">
+
+        <div class="products-header">
+
+            <h2>
+                {{ products.count }} productos
+            </h2>
+
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="image-container">
+
+                    {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+
+                    {% endif %}
+
+                </div>
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+                <p class="price">
+                    ${{ product.price }}
+                </p>
+
+                <button>
+                    Comprar
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
